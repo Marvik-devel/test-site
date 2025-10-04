@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Приглашение на свадьбу | Анна и Алексей</title>
+    <title>Приглашение на свадьбу | Виктор и Анастасия</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -13,9 +14,65 @@
         }
 
         body {
-            background-color: #fefaf6;
-            color: #5a4a42;
+            background: linear-gradient(135deg, #e6f2ff 0%, #f0f8ff 100%);
+            color: #2c3e50;
             line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .background-flowers {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            opacity: 0.15;
+        }
+
+        .flower {
+            position: absolute;
+            opacity: 0.6;
+        }
+
+        .flower-1 {
+            top: 10%;
+            left: 5%;
+            font-size: 40px;
+            color: #5d8aa8;
+            transform: rotate(15deg);
+        }
+
+        .flower-2 {
+            top: 25%;
+            right: 8%;
+            font-size: 35px;
+            color: #4682b4;
+            transform: rotate(-10deg);
+        }
+
+        .flower-3 {
+            bottom: 20%;
+            left: 10%;
+            font-size: 45px;
+            color: #6a9fb5;
+            transform: rotate(5deg);
+        }
+
+        .flower-4 {
+            bottom: 15%;
+            right: 12%;
+            font-size: 30px;
+            color: #7ba7cc;
+            transform: rotate(-15deg);
+        }
+
+        .flower-5 {
+            top: 60%;
+            left: 15%;
+            font-size: 38px;
+            color: #5d8aa8;
+            transform: rotate(20deg);
         }
 
         .container {
@@ -26,10 +83,8 @@
 
         /* Header */
         header {
-            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.7)), 
-                        url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
-            background-size: cover;
-            background-position: center;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
             height: 100vh;
             display: flex;
             flex-direction: column;
@@ -37,25 +92,35 @@
             align-items: center;
             text-align: center;
             padding: 20px;
+            border-bottom: 1px solid rgba(91, 138, 168, 0.3);
         }
 
         .names {
             font-size: 4rem;
             margin-bottom: 20px;
-            color: #8b6b61;
+            color: #2c3e50;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
         }
 
         .date {
-            font-size: 1.5rem;
+            font-size: 1.8rem;
             margin-bottom: 30px;
-            color: #a1887f;
+            color: #5d8aa8;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 10px 25px;
+            border-radius: 50px;
+            backdrop-filter: blur(5px);
         }
 
         .invitation-text {
-            font-size: 1.2rem;
-            max-width: 600px;
+            font-size: 1.3rem;
+            max-width: 700px;
             margin-bottom: 40px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(5px);
+            line-height: 1.8;
         }
 
         /* Main sections */
@@ -67,7 +132,18 @@
             text-align: center;
             font-size: 2.5rem;
             margin-bottom: 50px;
-            color: #8b6b61;
+            color: #2c3e50;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: #5d8aa8;
+            margin: 15px auto;
+            border-radius: 3px;
         }
 
         /* Details */
@@ -78,27 +154,46 @@
         }
 
         .detail-card {
-            background: white;
+            background: rgba(255, 255, 255, 0.7);
             padding: 30px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
             text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(91, 138, 168, 0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .detail-card:hover {
+            transform: translateY(-10px);
         }
 
         .detail-card h3 {
             font-size: 1.5rem;
             margin-bottom: 15px;
-            color: #8b6b61;
+            color: #2c3e50;
+        }
+
+        .detail-card p {
+            margin-bottom: 10px;
+        }
+
+        .icon {
+            font-size: 2.5rem;
+            color: #5d8aa8;
+            margin-bottom: 15px;
         }
 
         /* Form */
         .form-container {
             max-width: 800px;
             margin: 0 auto;
-            background: white;
+            background: rgba(255, 255, 255, 0.7);
             padding: 40px;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 15px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(91, 138, 168, 0.2);
         }
 
         .form-group {
@@ -109,14 +204,23 @@
             display: block;
             margin-bottom: 8px;
             font-weight: bold;
+            color: #2c3e50;
         }
 
         input, select, textarea {
             width: 100%;
-            padding: 12px;
-            border: 1px solid #ddd;
-            border-radius: 5px;
+            padding: 12px 15px;
+            border: 1px solid rgba(91, 138, 168, 0.3);
+            border-radius: 8px;
             font-size: 1rem;
+            background: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: #5d8aa8;
+            box-shadow: 0 0 0 2px rgba(91, 138, 168, 0.2);
         }
 
         .checkbox-group {
@@ -131,26 +235,84 @@
         }
 
         button {
-            background-color: #8b6b61;
+            background: linear-gradient(135deg, #5d8aa8 0%, #4682b4 100%);
             color: white;
             border: none;
             padding: 15px 30px;
             font-size: 1.1rem;
-            border-radius: 5px;
+            border-radius: 50px;
             cursor: pointer;
-            transition: background-color 0.3s;
+            transition: all 0.3s ease;
+            display: block;
+            margin: 0 auto;
+            box-shadow: 0 4px 15px rgba(91, 138, 168, 0.3);
         }
 
         button:hover {
-            background-color: #6d4c41;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(91, 138, 168, 0.4);
+        }
+
+        /* Countdown */
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.7);
+            padding: 15px;
+            border-radius: 10px;
+            min-width: 80px;
+            text-align: center;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(91, 138, 168, 0.2);
+        }
+
+        .countdown-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .countdown-label {
+            font-size: 0.9rem;
+            color: #5d8aa8;
+            margin-top: 5px;
         }
 
         /* Footer */
         footer {
-            background-color: #8b6b61;
+            background: rgba(44, 62, 80, 0.9);
             color: white;
             text-align: center;
-            padding: 30px 0;
+            padding: 40px 0;
+            backdrop-filter: blur(5px);
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .social-icons {
+            display: flex;
+            gap: 20px;
+            margin-top: 15px;
+        }
+
+        .social-icons a {
+            color: white;
+            font-size: 1.5rem;
+            transition: color 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            color: #a8d1e6;
         }
 
         /* Responsive */
@@ -166,15 +328,52 @@
             .form-container {
                 padding: 20px;
             }
+            
+            .countdown {
+                flex-wrap: wrap;
+            }
+            
+            .flower {
+                display: none;
+            }
         }
     </style>
 </head>
 <body>
+    <!-- Background flowers -->
+    <div class="background-flowers">
+        <div class="flower flower-1">✿</div>
+        <div class="flower flower-2">❀</div>
+        <div class="flower flower-3">✾</div>
+        <div class="flower flower-4">❁</div>
+        <div class="flower flower-5">✽</div>
+    </div>
+
     <!-- Header with invitation -->
     <header>
         <h1 class="names">Анна & Алексей</h1>
         <p class="date">15 июля 2023 года</p>
         <p class="invitation-text">Дорогие друзья и родные! Приглашаем вас разделить с нами радость нашего бракосочетания и стать свидетелями начала нашего совместного пути.</p>
+        
+        <!-- Countdown -->
+        <div class="countdown">
+            <div class="countdown-item">
+                <div class="countdown-number" id="days">00</div>
+                <div class="countdown-label">дней</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="hours">00</div>
+                <div class="countdown-label">часов</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="minutes">00</div>
+                <div class="countdown-label">минут</div>
+            </div>
+            <div class="countdown-item">
+                <div class="countdown-number" id="seconds">00</div>
+                <div class="countdown-label">секунд</div>
+            </div>
+        </div>
     </header>
 
     <!-- Details section -->
@@ -183,18 +382,21 @@
             <h2 class="section-title">Детали мероприятия</h2>
             <div class="details-grid">
                 <div class="detail-card">
+                    <div class="icon"><i class="fas fa-church"></i></div>
                     <h3>Церемония</h3>
                     <p>Дворец бракосочетания №1</p>
                     <p>ул. Венчальная, 15</p>
                     <p>15:00</p>
                 </div>
                 <div class="detail-card">
+                    <div class="icon"><i class="fas fa-glass-cheers"></i></div>
                     <h3>Банкет</h3>
                     <p>Ресторан "Лебединое озеро"</p>
                     <p>ул. Праздничная, 28</p>
                     <p>17:30</p>
                 </div>
                 <div class="detail-card">
+                    <div class="icon"><i class="fas fa-tshirt"></i></div>
                     <h3>Дресс-код</h3>
                     <p>Вечерние наряды</p>
                     <p>Цветовая палитра: пастельные тона</p>
@@ -267,12 +469,40 @@
     <!-- Footer -->
     <footer>
         <div class="container">
-            <p>С любовью, Анна и Алексей</p>
-            <p>По всем вопросам: +7 (123) 456-78-90</p>
+            <div class="footer-content">
+                <p>С любовью, Анна и Алексей</p>
+                <p>По всем вопросам: +7 (123) 456-78-90</p>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-vk"></i></a>
+                    <a href="#"><i class="fab fa-telegram"></i></a>
+                </div>
+            </div>
         </div>
     </footer>
 
     <script>
+        // Countdown timer
+        function updateCountdown() {
+            const weddingDate = new Date('July 15, 2023 15:00:00').getTime();
+            const now = new Date().getTime();
+            const timeLeft = weddingDate - now;
+            
+            const days = Math.floor(timeLeft / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((timeLeft % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((timeLeft % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((timeLeft % (1000 * 60)) / 1000);
+            
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Form handling
         document.getElementById('rsvp-form').addEventListener('submit', function(e) {
             e.preventDefault();
             
